@@ -1,0 +1,103 @@
+# Fala+ — Sua voz. Sua evolução.
+
+Projeto inicial em React + Vite, preparado para evoluir para um aplicativo PWA de treinamento de comunicação com recursos de IA.
+
+## Requisitos
+
+- Node.js em versão LTS
+- VS Code
+- Conexão com a internet para instalar as dependências
+
+## Como abrir e executar
+
+1. Extraia o arquivo ZIP.
+2. Abra no VS Code a pasta que você extraiu — é a pasta que contém diretamente o arquivo `package.json`.
+3. Abra o terminal integrado: **Terminal → Novo Terminal**.
+4. Instale as dependências:
+
+   ```bash
+   npm install
+   ```
+
+5. Inicie o servidor de desenvolvimento:
+
+   ```bash
+   npm run dev
+   ```
+
+6. Abra no navegador o endereço mostrado no terminal (normalmente `http://localhost:5173`).
+
+## Verificar se a versão de produção compila
+
+```bash
+npm run build
+```
+
+Se terminar sem erros, a pasta `dist/` será criada.
+
+## Estrutura
+
+```text
+FalaMais/
+├── public/
+│   └── brand/
+│       └── fala-plus.svg
+├── src/
+│   ├── components/
+│   │   ├── AppShell.jsx
+│   │   └── Sidebar.jsx
+│   ├── data/
+│   │   └── mockData.js
+│   ├── lib/
+│   │   └── supabase.js
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── Courses.jsx
+│   │   ├── Practice.jsx
+│   │   └── Profile.jsx
+│   ├── styles/
+│   │   ├── brand.css
+│   │   └── app.css
+│   ├── App.jsx
+│   └── main.jsx
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## O que já funciona nesta base
+
+- Navegação entre painel, cursos, prática e perfil.
+- Interface responsiva com identidade visual Fala+.
+- Conteúdo demonstrativo para validar o protótipo.
+- Tela de prática com cronômetro simples e gravação local pelo navegador, quando houver suporte e permissão.
+
+## O que ainda NÃO está conectado
+
+Esta é uma base de interface/protótipo, não o produto comercial completo.
+
+- Login e cadastro reais.
+- Banco de dados Supabase.
+- Envio seguro e armazenamento de áudios.
+- Transcrição e análise por IA.
+- Assinaturas e pagamentos.
+- Políticas de privacidade, consentimento e exclusão de dados.
+- PWA instalável (manifest e service worker serão configurados em etapa própria).
+
+Não insira dados reais ou sensíveis nesta versão de demonstração.
+
+## Supabase
+
+O cliente opcional está em `src/lib/supabase.js`. Para configurar futuramente:
+
+1. Copie `.env.example` para `.env.local`.
+2. Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` com os dados do projeto Supabase.
+3. Reinicie o servidor Vite.
+
+A chave `service_role` nunca deve ser usada no navegador. Operações privilegiadas e chamadas a serviços de IA devem passar por backend/Edge Functions.
+
+## Próxima etapa recomendada
+
+Validar as telas e a navegação. Depois, implementar autenticação e banco de dados com RLS antes de adicionar gravações persistentes e IA.
