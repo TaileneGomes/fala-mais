@@ -4,6 +4,8 @@ import Dashboard from "./pages/Dashboard.jsx";
 import Courses from "./pages/Courses.jsx";
 import Practice from "./pages/Practice.jsx";
 import Profile from "./pages/Profile.jsx";
+import Simulator from "./pages/Simulator.jsx";
+import Trail from "./pages/Trail.jsx";
 
 export default function App() {
   const [activePage, setActivePage] = useState("dashboard");
@@ -22,6 +24,10 @@ export default function App() {
         return <Courses onPractice={openPractice} />;
       case "practice":
         return <Practice context={practiceContext} />;
+      case "simulator":
+        return <Simulator onPractice={openPractice} />;
+      case "trail":
+        return <Trail onPractice={openPractice} />;
       case "profile":
         return <Profile />;
       case "dashboard":

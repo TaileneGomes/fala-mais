@@ -196,7 +196,7 @@ export default function Practice({ context }) {
       <div className="page-title-row"><div><p className="eyebrow">PRÁTICA INTENCIONAL</p><h1>Hora de praticar</h1><p className="subheading">A evolução acontece quando você transforma conhecimento em ação.</p></div><span className="tag">{practiceCount} {practiceCount === 1 ? "PRÁTICA" : "PRÁTICAS"}</span></div>
       <div className="practice-layout">
         <section className="practice-main card">
-          <div className="practice-step">{context ? "EXERCÍCIO DA AULA" : "DESAFIO DO DIA"} <span>·</span> CLAREZA E OBJETIVIDADE</div>
+          <div className="practice-step">{context?.source || (context ? "EXERCÍCIO DA AULA" : "DESAFIO DO DIA")} <span>·</span> CLAREZA E OBJETIVIDADE</div>
           <h2>{title}</h2>
           <p className="practice-instruction">{promptText}</p>
           <div className="timer-panel"><Timer size={19} /><span className="timer-value">{minutes}:{secs}</span><span className="timer-label">tempo de fala</span></div>

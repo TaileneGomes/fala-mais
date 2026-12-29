@@ -58,6 +58,19 @@ export default function Dashboard({ onNavigate, onPractice }) {
       </section>
 
       <section className="section-block">
+        <div className="quick-grid">
+          <button type="button" className="quick-card card" onClick={() => onNavigate("simulator")}>
+            <strong>Simulador</strong>
+            <span>Entrevista, reunião e perguntas difíceis com feedback da fala.</span>
+          </button>
+          <button type="button" className="quick-card card" onClick={() => onNavigate("trail")}>
+            <strong>Trilha de 21 dias</strong>
+            <span>Um desafio curto por dia, com sequência para manter o ritmo.</span>
+          </button>
+        </div>
+      </section>
+
+      <section className="section-block">
         <div className="section-heading">
           <div><p className="eyebrow">TREINE UM POUCO HOJE</p><h2>Práticas recomendadas</h2></div>
           <button className="link-button" onClick={() => onPractice()}>Ir para prática <ArrowRight size={16} /></button>

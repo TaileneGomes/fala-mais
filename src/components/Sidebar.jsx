@@ -1,10 +1,12 @@
-import { AudioLines, BookOpen, LayoutDashboard, UserRound, Mic2 } from "lucide-react";
+import { AudioLines, BookOpen, CalendarCheck2, LayoutDashboard, MessagesSquare, UserRound, Mic2 } from "lucide-react";
 
 const items = [
-  { id: "dashboard", label: "Visão geral", icon: LayoutDashboard },
-  { id: "courses", label: "Meus cursos", icon: BookOpen },
+  { id: "dashboard", label: "Início", icon: LayoutDashboard },
+  { id: "courses", label: "Cursos", icon: BookOpen },
   { id: "practice", label: "Praticar", icon: Mic2 },
-  { id: "profile", label: "Meu perfil", icon: UserRound }
+  { id: "simulator", label: "Simulador", icon: MessagesSquare },
+  { id: "trail", label: "Trilha", icon: CalendarCheck2 },
+  { id: "profile", label: "Perfil", icon: UserRound }
 ];
 
 export default function Sidebar({ activePage, onNavigate }) {
@@ -28,7 +30,7 @@ export default function Sidebar({ activePage, onNavigate }) {
         <p>Pequenos passos constroem uma comunicação mais segura.</p>
         <button className="text-button" onClick={() => onNavigate("practice")}>Fazer um exercício <span>→</span></button>
       </div>
-      <div className="sidebar-version">VERSÃO DE PROTÓTIPO 0.4</div>
+      <div className="sidebar-version">VERSÃO DE PROTÓTIPO 0.5</div>
     </aside>
   );
 }

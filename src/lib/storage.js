@@ -137,3 +137,38 @@ export function savePracticeAnalysis(analysis) {
   saveJson(PRACTICE_HISTORY_KEY, updated);
   return updated;
 }
+
+// Trilha de 21 dias: guarda a data de conclusão de cada dia.
+export const TRAIL_KEY = "fala-plus-trail";
+
+export function loadTrail() {
+  const trail = loadJson(TRAIL_KEY, null);
+  return trail && typeof trail === "object" && trail.done ? trail : { done: {} };
+}
+
+export function completeTrailDay(day) {
+  const trail = loadTrail();
+  trail.done[day] = new Date().toISOString();
+  saveJson(TRAIL_KEY, trail);
+  return trail;
+}
+
+export function resetTrail() {
+  const trail = { done: {} };
+  saveJson(TRAIL_KEY, trail);
+  return trail;
+}
+
+export function trailStreak(trail) {
+  const days = new Set(
+    Object.values(trail.done).map((iso) => new Date(iso).toDateString()),
+  );
+  let streak = 0;
+  const cursor = new Date();
+  if (!days.has(cursor.toDateString())) cursor.setDate(cursor.getDate() - 1);
+  while (days.has(cursor.toDateString())) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
