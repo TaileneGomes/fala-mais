@@ -47,7 +47,8 @@ FalaMais/
 │   │   ├── AppShell.jsx
 │   │   └── Sidebar.jsx
 │   ├── data/
-│   │   └── mockData.js
+│   │   ├── mockData.js
+│   │   └── lessonDetails.js
 │   ├── lib/
 │   │   └── supabase.js
 │   ├── pages/
@@ -72,7 +73,10 @@ FalaMais/
 - Navegação entre painel, cursos, prática e perfil.
 - Interface responsiva com identidade visual Fala+.
 - Conteúdo demonstrativo para validar o protótipo.
-- Tela de prática com cronômetro simples e gravação local pelo navegador, quando houver suporte e permissão.
+- 4 cursos (24 aulas) com conteúdo aprofundado: objetivo, texto completo, pontos-chave, exemplo fraco x forte, modelo para adaptar, erro comum e quiz rápido em cada aula. A grade segue práticas consolidadas de cursos de oratória (fundamentos → estrutura → voz/corpo/presença → aplicação, com prática gravada e autoavaliação), com textos originais do projeto.
+- Progresso real (salvo no navegador) refletido no painel e nos cursos.
+- Exercício de cada aula abre direto na tela de prática.
+- Tela de prática com cronômetro sincronizado à gravação local pelo navegador, quando houver suporte e permissão, contagem de práticas e autoavaliação rápida.
 
 ## O que ainda NÃO está conectado
 
@@ -84,9 +88,18 @@ Esta é uma base de interface/protótipo, não o produto comercial completo.
 - Transcrição e análise por IA.
 - Assinaturas e pagamentos.
 - Políticas de privacidade, consentimento e exclusão de dados.
-- PWA instalável (manifest e service worker serão configurados em etapa própria).
 
 Não insira dados reais ou sensíveis nesta versão de demonstração.
+
+## Publicar e testar no celular
+
+O app é um PWA instalável e já está publicado na Vercel:
+<https://fala-mais-two.vercel.app> — a cada push na `main`, a Vercel
+republica automaticamente. Também há um workflow de GitHub Pages
+(`.github/workflows/pages.yml`) como alternativa.
+
+Para instalar no celular: abra o link no Chrome do Android e toque em
+**⋮ → Adicionar à tela inicial** (ou **Instalar app**).
 
 ## Supabase
 

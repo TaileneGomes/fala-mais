@@ -11,7 +11,7 @@ export default function Sidebar({ activePage, onNavigate }) {
   return (
     <aside className="sidebar">
       <a className="brand-lockup" href="#" onClick={(event) => { event.preventDefault(); onNavigate("dashboard"); }}>
-        <img src="/brand/fala-plus.svg" alt="Fala+ — Sua voz. Sua evolução." />
+        <img src={`${import.meta.env.BASE_URL}brand/fala-plus.svg`} alt="Fala+ — Sua voz. Sua evolução." />
       </a>
       <div className="sidebar-label">MENU PRINCIPAL</div>
       <nav className="nav-list" aria-label="Menu principal">
@@ -28,7 +28,7 @@ export default function Sidebar({ activePage, onNavigate }) {
         <p>Pequenos passos constroem uma comunicação mais segura.</p>
         <button className="text-button" onClick={() => onNavigate("practice")}>Fazer um exercício <span>→</span></button>
       </div>
-      <div className="sidebar-version">VERSÃO DE PROTÓTIPO 0.1</div>
+      <div className="sidebar-version">VERSÃO DE PROTÓTIPO 0.3</div>
     </aside>
   );
 }

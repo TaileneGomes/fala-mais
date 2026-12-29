@@ -329,7 +329,7 @@ export default function Profile() {
       </section>
 
       <p className="privacy-note">
-        Fala+ · Protótipo demonstrativo 0.2
+        Fala+ · Protótipo demonstrativo 0.3
       </p>
     </>
   );

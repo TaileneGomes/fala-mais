@@ -3,3 +3,5 @@ dist/
 .env
 .env.local
 .DS_Store
+# Ícones PNG do PWA: gerados por scripts/generate-icons.mjs a cada build
+public/icons/*.png

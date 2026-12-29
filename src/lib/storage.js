@@ -1,0 +1,118 @@
+// Armazenamento local do protótipo (sem backend ainda).
+// Centraliza as chaves para painel, cursos, prática e perfil
+// enxergarem os mesmos dados reais, em vez de números fixos.
+
+export const COURSE_PROGRESS_KEY = "fala-plus-course-progress";
+export const PROFILE_KEY = "fala-plus-profile";
+export const PRACTICE_KEY = "fala-plus-practice-stats";
+
+function loadJson(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch (error) {
+    console.error(`Erro ao carregar ${key}:`, error);
+    return fallback;
+  }
+}
+
+function saveJson(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.error(`Erro ao salvar ${key}:`, error);
+    return false;
+  }
+}
+
+// ---------- Progresso dos cursos ----------
+
+export function loadCourseProgress() {
+  const saved = loadJson(COURSE_PROGRESS_KEY, {});
+  return saved && typeof saved === "object" ? saved : {};
+}
+
+export function saveCourseProgress(progress) {
+  return saveJson(COURSE_PROGRESS_KEY, progress);
+}
+
+export function allLessons(course) {
+  return course.modules.flatMap((module) => module.lessons);
+}
+
+// Aceita o formato antigo (`<curso>-<título>`) e o novo (id da aula),
+// para não apagar o progresso de quem já usou a primeira versão.
+export function isLessonDone(progress, course, lesson) {
+  const done = progress[course.id] || [];
+  return done.includes(lesson.id) || done.includes(`${course.id}-${lesson.title}`);
+}
+
+export function completedCount(progress, course) {
+  return allLessons(course).filter((lesson) => isLessonDone(progress, course, lesson)).length;
+}
+
+export function courseProgressPercent(progress, course) {
+  if (!course.lessons) return 0;
+  return Math.round((completedCount(progress, course) / course.lessons) * 100);
+}
+
+export function overallStats(progress, courses) {
+  const totalLessons = courses.reduce((sum, course) => sum + course.lessons, 0);
+  const doneLessons = courses.reduce((sum, course) => sum + completedCount(progress, course), 0);
+  const startedCourses = courses.filter((course) => completedCount(progress, course) > 0).length;
+  return {
+    totalLessons,
+    doneLessons,
+    startedCourses,
+    percent: totalLessons ? Math.round((doneLessons / totalLessons) * 100) : 0,
+  };
+}
+
+// Curso em andamento primeiro; senão, o primeiro ainda não concluído.
+export function featuredCourse(progress, courses) {
+  return (
+    courses.find((course) => {
+      const percent = courseProgressPercent(progress, course);
+      return percent > 0 && percent < 100;
+    }) ||
+    courses.find((course) => courseProgressPercent(progress, course) < 100) ||
+    courses[0]
+  );
+}
+
+// ---------- Perfil (nome/iniciais para a barra superior) ----------
+
+export function loadProfileName() {
+  const profile = loadJson(PROFILE_KEY, null);
+  return profile?.name?.trim() || "Estudante";
+}
+
+export function initialsOf(name) {
+  return (
+    name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0])
+      .join("")
+      .toUpperCase() || "FA"
+  );
+}
+
+// ---------- Práticas realizadas ----------
+
+export function loadPracticeStats() {
+  const stats = loadJson(PRACTICE_KEY, { count: 0, lastAt: null });
+  return {
+    count: Number.isFinite(stats?.count) ? stats.count : 0,
+    lastAt: stats?.lastAt || null,
+  };
+}
+
+export function recordPractice() {
+  const stats = loadPracticeStats();
+  const updated = { count: stats.count + 1, lastAt: new Date().toISOString() };
+  saveJson(PRACTICE_KEY, updated);
+  return updated;
+}

@@ -190,6 +190,70 @@ export const courses = [
         ]
       }
     ]
+  },
+
+  {
+    id: 4,
+    category: "Presença",
+    title: "Voz, corpo e presença",
+    description: "Respire, articule e use o corpo para sustentar sua mensagem em qualquer palco — inclusive na câmera.",
+    duration: "42 min",
+    lessons: 6,
+    color: "mint",
+    modules: [
+      {
+        title: "Sua voz e seu corpo",
+        lessons: [
+          {
+            id: "c4-a1",
+            title: "Respiração e projeção da voz",
+            duration: "6 min",
+            content: "A voz nasce do ar: respiração abdominal e articulação clara projetam sua fala sem gritar nem forçar a garganta.",
+            exercise: "Faça o exercício de respiração da aula e depois leia um parágrafo em voz alta, falando para a última pessoa da sala."
+          },
+          {
+            id: "c4-a2",
+            title: "Dicção clara e vícios de linguagem",
+            duration: "7 min",
+            content: "Complete as palavras, troque “ééé, tipo, né?” por pausas curtas e treine a articulação todos os dias.",
+            exercise: "Grave um minuto falando de um tema qualquer e conte quantas vezes os vícios de linguagem aparecem."
+          },
+          {
+            id: "c4-a3",
+            title: "Linguagem corporal: postura, gestos e olhar",
+            duration: "7 min",
+            content: "Pés firmes, ombros soltos, gestos que ilustram a ideia e olhar que conecta com uma pessoa por frase.",
+            exercise: "Apresente um tema por um minuto de pé, contando os pontos nos dedos e olhando para pontos diferentes da sala."
+          }
+        ]
+      },
+      {
+        title: "Presença em qualquer palco",
+        lessons: [
+          {
+            id: "c4-a4",
+            title: "Storytelling: histórias que grudam",
+            duration: "8 min",
+            content: "Cenário, conflito, virada e lição: a estrutura de história curta que faz a plateia lembrar da sua mensagem.",
+            exercise: "Conte em até dois minutos uma história real sua usando cenário, conflito, virada e lição."
+          },
+          {
+            id: "c4-a5",
+            title: "Improviso sem travar",
+            duration: "7 min",
+            content: "Tema surpresa não precisa de dom: posição clara e método PREP organizam qualquer resposta sob pressão.",
+            exercise: "Sorteie um objeto perto de você e fale um minuto sobre ele usando Ponto, Razão, Exemplo e Ponto."
+          },
+          {
+            id: "c4-a6",
+            title: "Falar para câmera e reuniões online",
+            duration: "7 min",
+            content: "Câmera na altura dos olhos, luz de frente e olhar para a lente: os ajustes que mudam sua presença na tela.",
+            exercise: "Grave um vídeo de um minuto se apresentando, com câmera na altura dos olhos e olhar para a lente nos pontos-chave."
+          }
+        ]
+      }
+    ]
   }
 ];
 
@@ -203,13 +267,13 @@ export const activities = [
   {
     id: 2,
     title: "Conte uma história curta",
-    detail: "Pratique começo, meio e fim",
+    detail: "Cenário, conflito, virada e lição",
     time: "8 min"
   },
   {
     id: 3,
     title: "Responda a uma pergunta inesperada",
-    detail: "Organize o pensamento antes de falar",
+    detail: "Responda com o método PREP",
     time: "6 min"
   }
 ];

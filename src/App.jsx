@@ -7,19 +7,26 @@ import Profile from "./pages/Profile.jsx";
 
 export default function App() {
   const [activePage, setActivePage] = useState("dashboard");
+  // Exercício escolhido numa aula ou no painel, levado para a tela de prática.
+  const [practiceContext, setPracticeContext] = useState(null);
 
-  // Mantém a navegação simples nesta primeira versão de protótipo.
+  function openPractice(context = null) {
+    setPracticeContext(context);
+    setActivePage("practice");
+  }
+
+  // Mantém a navegação simples nesta versão de protótipo.
   function renderPage() {
     switch (activePage) {
       case "courses":
-        return <Courses />;
+        return <Courses onPractice={openPractice} />;
       case "practice":
-        return <Practice />;
+        return <Practice context={practiceContext} />;
       case "profile":
         return <Profile />;
       case "dashboard":
       default:
-        return <Dashboard onNavigate={setActivePage} />;
+        return <Dashboard onNavigate={setActivePage} onPractice={openPractice} />;
     }
   }
 

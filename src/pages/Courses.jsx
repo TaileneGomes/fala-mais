@@ -8,40 +8,33 @@ import {
   BookOpen,
   CheckCircle2,
   Circle,
+  Mic2,
+  Target,
   Trophy
 } from "lucide-react";
 
 import { courses } from "../data/mockData.js";
+import { lessonDetails } from "../data/lessonDetails.js";
+import {
+  allLessons,
+  completedCount,
+  courseProgressPercent,
+  isLessonDone,
+  loadCourseProgress,
+  saveCourseProgress,
+} from "../lib/storage.js";
 
-const STORAGE_KEY = "fala-plus-course-progress";
-
-function loadProgress() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : {};
-  } catch (error) {
-    console.error("Erro ao carregar progresso:", error);
-    return {};
-  }
-}
-
-export default function Courses() {
+export default function Courses({ onPractice }) {
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [selectedLesson, setSelectedLesson] = useState(null);
-  const [completed, setCompleted] = useState(loadProgress);
-
-  function getAllLessons(course) {
-    return course.modules.flatMap((module) => module.lessons);
-  }
+  const [completed, setCompleted] = useState(loadCourseProgress);
 
   function getCompletedCount(course) {
-    return completed[course.id]?.length || 0;
+    return completedCount(completed, course);
   }
 
   function getProgress(course) {
-    return Math.round(
-      (getCompletedCount(course) / course.lessons) * 100
-    );
+    return courseProgressPercent(completed, course);
   }
 
   function openCourse(course) {
@@ -52,7 +45,7 @@ export default function Courses() {
   function markComplete() {
     if (!selectedCourse || !selectedLesson) return;
 
-    const lessonId = `${selectedCourse.id}-${selectedLesson.title}`;
+    const lessonId = selectedLesson.id;
 
     const updated = {
       ...completed,
@@ -65,25 +58,19 @@ export default function Courses() {
     };
 
     setCompleted(updated);
-
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch (error) {
-      console.error("Erro ao salvar progresso:", error);
-    }
+    saveCourseProgress(updated);
 
     goToNextLesson();
   }
 
   function isLessonComplete(course, lesson) {
-    const lessonId = `${course.id}-${lesson.title}`;
-    return (completed[course.id] || []).includes(lessonId);
+    return isLessonDone(completed, course, lesson);
   }
 
   function goToNextLesson() {
-    const lessons = getAllLessons(selectedCourse);
+    const lessons = allLessons(selectedCourse);
     const currentIndex = lessons.findIndex(
-      (lesson) => lesson.title === selectedLesson.title
+      (lesson) => lesson.id === selectedLesson.id
     );
 
     if (currentIndex < lessons.length - 1) {
@@ -95,6 +82,7 @@ export default function Courses() {
 
   // TELA DE CONTEÚDO DA AULA
   if (selectedCourse && selectedLesson) {
+    const detail = lessonDetails[selectedLesson.id];
     return (
       <div className="course-learning">
         <button
@@ -119,7 +107,48 @@ export default function Courses() {
           </div>
 
           <h2>Vamos aprender?</h2>
-          <p>{selectedLesson.content}</p>
+          {detail?.objective && (
+            <p className="lesson-objective">
+              <Target size={16} /> <strong>Objetivo da aula:</strong> {detail.objective}
+            </p>
+          )}
+          {(detail?.paragraphs || [selectedLesson.content]).map((paragraph) => (
+            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+          ))}
+
+          {detail?.keyPoints && (
+            <div className="lesson-points">
+              <h3>Pontos-chave</h3>
+              <ul>
+                {detail.keyPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {detail?.example && (
+            <div className="lesson-example">
+              <h3>Na prática: fraco x forte</h3>
+              <p className="example-weak"><span>Fraco</span>{detail.example.weak}</p>
+              <p className="example-strong"><span>Forte</span>{detail.example.strong}</p>
+            </div>
+          )}
+
+          {detail?.model && (
+            <div className="lesson-model">
+              <h3>Modelo para adaptar</h3>
+              <p>{detail.model}</p>
+            </div>
+          )}
+
+          {detail?.mistake && (
+            <p className="lesson-mistake">
+              <strong>Erro comum:</strong> {detail.mistake}
+            </p>
+          )}
+
+          {detail?.quiz && <LessonQuiz key={selectedLesson.id} quiz={detail.quiz} />}
 
           <div className="lesson-exercise">
             <h3>Hora de praticar</h3>
@@ -127,15 +156,29 @@ export default function Courses() {
           </div>
 
           <button
-            className="button-primary"
-            onClick={markComplete}
-            disabled={isLessonComplete(selectedCourse, selectedLesson)}
+            className="button-secondary"
+            onClick={() =>
+              onPractice({
+                title: selectedLesson.title,
+                prompt: selectedLesson.exercise,
+              })
+            }
           >
-            <CheckCircle2 size={17} />
-            {isLessonComplete(selectedCourse, selectedLesson)
-              ? "Aula concluída"
-              : "Marcar como concluída"}
+            <Mic2 size={17} />
+            Praticar este exercício gravando
           </button>
+
+          {isLessonComplete(selectedCourse, selectedLesson) ? (
+            <button className="button-primary" onClick={goToNextLesson}>
+              <CheckCircle2 size={17} />
+              Aula concluída — ir para a próxima
+            </button>
+          ) : (
+            <button className="button-primary" onClick={markComplete}>
+              <CheckCircle2 size={17} />
+              Marcar como concluída
+            </button>
+          )}
         </section>
       </div>
     );
@@ -298,5 +341,46 @@ export default function Courses() {
         })}
       </div>
     </>
+  );
+}
+
+function LessonQuiz({ quiz }) {
+  const [selected, setSelected] = useState(null);
+  const answered = selected !== null;
+  const correct = answered && selected === quiz.answer;
+
+  return (
+    <div className="lesson-quiz">
+      <h3>Quiz rápido</h3>
+      <p className="quiz-question">{quiz.question}</p>
+      <div className="quiz-options">
+        {quiz.options.map((option, index) => {
+          const state = !answered
+            ? ""
+            : index === quiz.answer
+              ? "is-correct"
+              : index === selected
+                ? "is-wrong"
+                : "";
+          return (
+            <button
+              key={option}
+              type="button"
+              className={`quiz-option ${state}`}
+              onClick={() => setSelected(index)}
+              aria-pressed={selected === index}
+            >
+              {option}
+            </button>
+          );
+        })}
+      </div>
+      {answered && (
+        <p className={`quiz-feedback ${correct ? "is-correct" : "is-wrong"}`} role="status">
+          <strong>{correct ? "Isso aí! " : "Quase! "}</strong>
+          {quiz.explanation}
+        </p>
+      )}
+    </div>
   );
 }
