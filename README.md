@@ -70,13 +70,17 @@ FalaMais/
 
 ## O que já funciona nesta base
 
-- Navegação entre painel, cursos, prática e perfil.
+- Navegação entre painel, cursos, prática, simulador, trilha de 21 dias e perfil.
 - Interface responsiva com identidade visual Fala+.
 - Conteúdo demonstrativo para validar o protótipo.
 - 4 cursos (24 aulas) com conteúdo aprofundado: objetivo, texto completo, pontos-chave, exemplo fraco x forte, modelo para adaptar, erro comum e quiz rápido em cada aula. A grade segue práticas consolidadas de cursos de oratória (fundamentos → estrutura → voz/corpo/presença → aplicação, com prática gravada e autoavaliação), com textos originais do projeto.
 - Progresso real (salvo no navegador) refletido no painel e nos cursos.
 - Exercício de cada aula abre direto na tela de prática.
 - Tela de prática com cronômetro sincronizado à gravação local, transcrição da fala pelo reconhecimento de voz do navegador (quando houver suporte) e feedback de ritmo, vícios de linguagem e pausas, com histórico de métricas no aparelho e autoavaliação rápida.
+- Simulador de entrevista, reunião, apresentação e perguntas difíceis, com tempo para pensar e resposta gravada com feedback.
+- Trilha de 21 dias com um desafio por dia e contagem de dias seguidos.
+- Ouvir as aulas em áudio com a voz do próprio aparelho.
+- Certificado de conclusão em imagem para baixar ou compartilhar ao terminar um curso.
 
 ## O que ainda NÃO está conectado
 
