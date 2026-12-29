@@ -116,3 +116,24 @@ export function recordPractice() {
   saveJson(PRACTICE_KEY, updated);
   return updated;
 }
+
+// Histórico das análises de fala: só as métricas, nunca a transcrição.
+export const PRACTICE_HISTORY_KEY = "fala-plus-practice-history";
+
+export function loadPracticeHistory() {
+  const history = loadJson(PRACTICE_HISTORY_KEY, []);
+  return Array.isArray(history) ? history : [];
+}
+
+export function savePracticeAnalysis(analysis) {
+  const entry = {
+    at: new Date().toISOString(),
+    wordsPerMinute: analysis.wordsPerMinute,
+    fillerTotal: analysis.fillerTotal,
+    wordCount: analysis.wordCount,
+    durationSeconds: analysis.durationSeconds,
+  };
+  const updated = [entry, ...loadPracticeHistory()].slice(0, 10);
+  saveJson(PRACTICE_HISTORY_KEY, updated);
+  return updated;
+}

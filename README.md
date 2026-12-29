@@ -76,7 +76,7 @@ FalaMais/
 - 4 cursos (24 aulas) com conteúdo aprofundado: objetivo, texto completo, pontos-chave, exemplo fraco x forte, modelo para adaptar, erro comum e quiz rápido em cada aula. A grade segue práticas consolidadas de cursos de oratória (fundamentos → estrutura → voz/corpo/presença → aplicação, com prática gravada e autoavaliação), com textos originais do projeto.
 - Progresso real (salvo no navegador) refletido no painel e nos cursos.
 - Exercício de cada aula abre direto na tela de prática.
-- Tela de prática com cronômetro sincronizado à gravação local pelo navegador, quando houver suporte e permissão, contagem de práticas e autoavaliação rápida.
+- Tela de prática com cronômetro sincronizado à gravação local, transcrição da fala pelo reconhecimento de voz do navegador (quando houver suporte) e feedback de ritmo, vícios de linguagem e pausas, com histórico de métricas no aparelho e autoavaliação rápida.
 
 ## O que ainda NÃO está conectado
 
@@ -85,7 +85,7 @@ Esta é uma base de interface/protótipo, não o produto comercial completo.
 - Login e cadastro reais.
 - Banco de dados Supabase.
 - Envio seguro e armazenamento de áudios.
-- Transcrição e análise por IA.
+- Análise por IA (a transcrição atual é a do navegador, sem servidor próprio).
 - Assinaturas e pagamentos.
 - Políticas de privacidade, consentimento e exclusão de dados.
 

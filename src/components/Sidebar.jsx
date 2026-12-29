@@ -28,7 +28,7 @@ export default function Sidebar({ activePage, onNavigate }) {
         <p>Pequenos passos constroem uma comunicação mais segura.</p>
         <button className="text-button" onClick={() => onNavigate("practice")}>Fazer um exercício <span>→</span></button>
       </div>
-      <div className="sidebar-version">VERSÃO DE PROTÓTIPO 0.3</div>
+      <div className="sidebar-version">VERSÃO DE PROTÓTIPO 0.4</div>
     </aside>
   );
 }
