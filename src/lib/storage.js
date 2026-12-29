@@ -172,3 +172,44 @@ export function trailStreak(trail) {
   }
   return streak;
 }
+
+// Avaliações finais, avaliação das aulas e diagnóstico inicial.
+export const EXAMS_KEY = "fala-plus-exams";
+export const RATINGS_KEY = "fala-plus-lesson-ratings";
+export const DIAGNOSTIC_KEY = "fala-plus-diagnostic";
+
+export function loadExams() {
+  const exams = loadJson(EXAMS_KEY, {});
+  return exams && typeof exams === "object" ? exams : {};
+}
+
+export function saveExamResult(courseId, result) {
+  const exams = loadExams();
+  const previous = exams[courseId];
+  // Guarda a melhor nota; o certificado usa a melhor tentativa aprovada.
+  if (!previous || result.score >= previous.score) {
+    exams[courseId] = { ...result, at: new Date().toISOString() };
+    saveJson(EXAMS_KEY, exams);
+  }
+  return exams;
+}
+
+export function loadLessonRatings() {
+  const ratings = loadJson(RATINGS_KEY, {});
+  return ratings && typeof ratings === "object" ? ratings : {};
+}
+
+export function saveLessonRating(lessonId, rating) {
+  const ratings = loadLessonRatings();
+  ratings[lessonId] = rating;
+  saveJson(RATINGS_KEY, ratings);
+  return ratings;
+}
+
+export function loadDiagnostic() {
+  return loadJson(DIAGNOSTIC_KEY, null);
+}
+
+export function saveDiagnostic(diagnostic) {
+  saveJson(DIAGNOSTIC_KEY, { ...diagnostic, at: new Date().toISOString() });
+}

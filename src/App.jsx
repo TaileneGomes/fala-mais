@@ -6,6 +6,8 @@ import Practice from "./pages/Practice.jsx";
 import Profile from "./pages/Profile.jsx";
 import Simulator from "./pages/Simulator.jsx";
 import Trail from "./pages/Trail.jsx";
+import Flashcards from "./pages/Flashcards.jsx";
+import Diagnostic from "./pages/Diagnostic.jsx";
 
 export default function App() {
   const [activePage, setActivePage] = useState("dashboard");
@@ -28,6 +30,10 @@ export default function App() {
         return <Simulator onPractice={openPractice} />;
       case "trail":
         return <Trail onPractice={openPractice} />;
+      case "flashcards":
+        return <Flashcards />;
+      case "diagnostic":
+        return <Diagnostic onNavigate={setActivePage} />;
       case "profile":
         return <Profile />;
       case "dashboard":

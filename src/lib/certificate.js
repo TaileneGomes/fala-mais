@@ -1,5 +1,5 @@
 // Gera o certificado de conclusão como imagem PNG, desenhada no navegador.
-export function drawCertificate({ name, courseTitle, lessons, dateText }) {
+export function drawCertificate({ name, courseTitle, lessons, dateText, workload, scoreText, code }) {
   const canvas = document.createElement("canvas");
   canvas.width = 1400;
   canvas.height = 990;
@@ -46,7 +46,16 @@ export function drawCertificate({ name, courseTitle, lessons, dateText }) {
 
   ctx.fillStyle = "#64748B";
   ctx.font = "26px Arial, sans-serif";
-  ctx.fillText(`${lessons} aulas concluídas · ${dateText}`, canvas.width / 2, 790);
+  ctx.fillText(
+    `${lessons} aulas concluídas${workload ? ` · carga horária ${workload}` : ""}${scoreText ? ` · ${scoreText}` : ""}`,
+    canvas.width / 2,
+    775,
+  );
+  ctx.fillText(dateText, canvas.width / 2, 815);
+  if (code) {
+    ctx.font = "20px Arial, sans-serif";
+    ctx.fillText(`Código de verificação: ${code}`, canvas.width / 2, 950);
+  }
 
   ctx.strokeStyle = navy;
   ctx.lineWidth = 2;

@@ -260,6 +260,19 @@ export default function Practice({ context }) {
           {history.length > 0 && (
             <div className="card tips-card">
               <h3>Sua evolução</h3>
+              {history.length >= 2 && (
+                <div className="evolution-chart" aria-label="Gráfico de evolução do ritmo">
+                  {[...history].reverse().slice(-10).map((entry) => (
+                    <div key={entry.at} className="evolution-bar-wrap" title={`${entry.wordsPerMinute} palavras/min · ${entry.fillerTotal} vícios`}>
+                      <div
+                        className="evolution-bar"
+                        style={{ height: `${Math.min(100, Math.max(8, (entry.wordsPerMinute / 200) * 100))}%` }}
+                      />
+                      <span>{entry.wordsPerMinute}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
               <ul className="speech-history">
                 {history.slice(0, 5).map((entry) => (
                   <li key={entry.at}>

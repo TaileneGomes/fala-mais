@@ -4,8 +4,12 @@ import {
   courseProgressPercent,
   featuredCourse,
   loadCourseProgress,
+  loadExams,
+  loadPracticeHistory,
   loadPracticeStats,
+  loadTrail,
   overallStats,
+  trailStreak,
 } from "../lib/storage.js";
 
 export default function Dashboard({ onNavigate, onPractice }) {
@@ -14,6 +18,23 @@ export default function Dashboard({ onNavigate, onPractice }) {
   const practices = loadPracticeStats();
   const featured = featuredCourse(progress, courses);
   const featuredPercent = courseProgressPercent(progress, featured);
+  const exams = loadExams();
+  const trail = loadTrail();
+  const trailDone = Object.keys(trail.done).length;
+  const streak = trailStreak(trail);
+  const passedExams = Object.values(exams).filter((exam) => exam.passed).length;
+  const cleanPractice = loadPracticeHistory().some((entry) => entry.fillerTotal === 0 && entry.wordCount >= 20);
+  const xp = stats.doneLessons * 20 + practices.count * 15 + trailDone * 10 + passedExams * 100;
+  const medals = [
+    { label: "Primeira aula", earned: stats.doneLessons >= 1 },
+    { label: "Primeira gravação", earned: practices.count >= 1 },
+    { label: "Fala limpa (sem vícios)", earned: cleanPractice },
+    { label: "7 dias de trilha", earned: trailDone >= 7 },
+    { label: "Sequência de 3 dias", earned: streak >= 3 },
+    { label: "Curso aprovado", earned: passedExams >= 1 },
+    { label: "Metade do caminho", earned: stats.percent >= 50 },
+    { label: "Todos os cursos", earned: stats.percent === 100 },
+  ];
   const weekday = new Intl.DateTimeFormat("pt-BR", { weekday: "long" })
     .format(new Date())
     .toUpperCase();
@@ -67,6 +88,14 @@ export default function Dashboard({ onNavigate, onPractice }) {
             <strong>Trilha de 21 dias</strong>
             <span>Um desafio curto por dia, com sequência para manter o ritmo.</span>
           </button>
+          <button type="button" className="quick-card card" onClick={() => onNavigate("flashcards")}>
+            <strong>Flashcards</strong>
+            <span>Revise os pontos-chave das aulas em dois minutos.</span>
+          </button>
+          <button type="button" className="quick-card card" onClick={() => onNavigate("diagnostic")}>
+            <strong>Diagnóstico inicial</strong>
+            <span>Cinco perguntas para descobrir por qual curso começar.</span>
+          </button>
         </div>
       </section>
 
@@ -86,6 +115,19 @@ export default function Dashboard({ onNavigate, onPractice }) {
                 onClick={() => onPractice({ title: activity.title, prompt: `${activity.title}. ${activity.detail}.` })}
               ><ArrowRight size={17} /></button>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section-block">
+        <div className="section-heading">
+          <div><p className="eyebrow">CONQUISTAS</p><h2>{xp} XP · {medals.filter((medal) => medal.earned).length} de {medals.length} medalhas</h2></div>
+        </div>
+        <div className="medals-grid">
+          {medals.map((medal) => (
+            <span key={medal.label} className={`medal ${medal.earned ? "is-earned" : ""}`}>
+              {medal.earned ? "🏅" : "🔒"} {medal.label}
+            </span>
           ))}
         </div>
       </section>

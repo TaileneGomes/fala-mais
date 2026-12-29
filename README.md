@@ -80,7 +80,8 @@ FalaMais/
 - Simulador de entrevista, reunião, apresentação e perguntas difíceis, com tempo para pensar e resposta gravada com feedback.
 - Trilha de 21 dias com um desafio por dia e contagem de dias seguidos.
 - Ouvir as aulas em áudio com a voz do próprio aparelho.
-- Certificado de conclusão em imagem para baixar ou compartilhar ao terminar um curso.
+- Avaliação final de 10 questões por curso (aprovação com 7+), liberando certificado com nota, carga horária e código de verificação para baixar ou compartilhar.
+- Diagnóstico inicial de 5 perguntas que recomenda o curso ideal, flashcards de revisão, apostila do curso em PDF, ouvir o exemplo modelo, busca/filtros de cursos, avaliação das aulas, XP, medalhas e gráfico de evolução do ritmo.
 
 ## O que ainda NÃO está conectado
 

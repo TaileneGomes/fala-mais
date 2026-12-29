@@ -1657,3 +1657,49 @@ button:disabled {
   .scenario-grid, .quick-grid, .trail-grid { grid-template-columns: 1fr; }
   .simulator-question { font-size: 20px; }
 }
+
+/* v0.6: filtros, avaliação final, flashcards, diagnóstico, medalhas, gráfico */
+.course-filters, .flashcard-controls {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+}
+.course-filters input, .course-filters select, .flashcard-controls select {
+  font: inherit; padding: 11px 14px; border: 1px solid var(--border, #E2E8F0);
+  border-radius: 10px; background: white; color: var(--navy, #172A42);
+}
+.course-filters input { flex: 1; min-width: 180px; }
+
+.exam-card { padding: 22px; margin: 18px 0; }
+.exam-card h2 { color: var(--navy, #172A42); display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.exam-card p { color: var(--muted, #64748B); line-height: 1.65; margin-bottom: 16px; }
+.exam-questions { display: grid; gap: 16px; margin-top: 8px; }
+.exam-question { border: 1px solid var(--border, #E2E8F0); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.exam-question legend { color: var(--navy, #172A42); font-weight: 700; padding: 0 6px; }
+.exam-question label { color: #334155; cursor: pointer; }
+.exam-result { margin-top: 16px; line-height: 1.7; color: #334155; }
+.exam-result ul { padding-left: 20px; margin: 12px 0; }
+.button-primary:disabled { opacity: .45; cursor: not-allowed; }
+
+.lesson-rating { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0; color: var(--muted, #64748B); }
+
+.flashcard { width: 100%; min-height: 260px; padding: 32px; text-align: left; cursor: pointer; font: inherit; }
+.flashcard h2 { color: var(--navy, #172A42); font-size: 26px; margin: 14px 0 10px; }
+.flashcard p { color: var(--muted, #64748B); }
+.flashcard ul { color: #334155; line-height: 1.9; padding-left: 20px; margin-top: 14px; }
+.flashcard-actions { display: flex; gap: 12px; margin-top: 16px; }
+
+.diagnostic-options { display: grid; gap: 10px; margin-top: 18px; }
+
+.medals-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.medal {
+  border: 1px solid var(--border, #E2E8F0); border-radius: 999px; padding: 9px 15px;
+  color: var(--muted, #64748B); background: white; font-size: 14px;
+}
+.medal.is-earned { background: #FFF7E0; border-color: #F2C94C; color: #7A5A00; font-weight: 700; }
+
+.evolution-chart {
+  display: flex; align-items: flex-end; gap: 8px; height: 110px;
+  padding: 12px 4px 0; margin-bottom: 14px; border-bottom: 2px solid var(--border, #E2E8F0);
+}
+.evolution-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
+.evolution-bar { width: 100%; max-width: 30px; background: var(--green, #0F8A65); border-radius: 6px 6px 0 0; }
+.evolution-bar-wrap span { font-size: 11px; color: var(--muted, #64748B); }
