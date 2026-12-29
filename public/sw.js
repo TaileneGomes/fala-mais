@@ -2,7 +2,7 @@
 // Estratégia: rede primeiro para a página (sempre a versão nova quando há
 // internet) e cache para os arquivos do app (abre rápido e funciona offline
 // depois da primeira visita).
-const CACHE = "fala-mais-v0.6";
+const CACHE = "fala-mais-v0.6.1";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

@@ -1703,3 +1703,34 @@ button:disabled {
 .evolution-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
 .evolution-bar { width: 100%; max-width: 30px; background: var(--green, #0F8A65); border-radius: 6px 6px 0 0; }
 .evolution-bar-wrap span { font-size: 11px; color: var(--muted, #64748B); }
+
+/* Conquistas redesenhadas */
+.xp-card { padding: 20px 22px; margin-bottom: 16px; }
+.xp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.xp-level {
+  background: var(--navy, #172A42); color: white; font-weight: 800; font-size: 13px;
+  padding: 6px 14px; border-radius: 999px; letter-spacing: .04em; text-transform: uppercase;
+}
+.xp-head strong { color: var(--navy, #172A42); font-size: 22px; }
+.xp-card p { color: var(--muted, #64748B); font-size: 14px; margin-top: 10px; }
+
+.medals-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.medal-card {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 20px 10px; text-align: center; color: var(--muted, #64748B);
+  font-size: 13px; font-weight: 600; line-height: 1.4;
+}
+.medal-icon {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: #EEF2F7; color: #94A3B8;
+}
+.medal-card.is-earned {
+  background: linear-gradient(160deg, #FFF9E6, #FFF1C2);
+  border: 1px solid #F2C94C; color: #7A5A00;
+}
+.medal-card.is-earned .medal-icon { background: #F2C94C; color: #7A5A00; }
+
+@media (max-width: 720px) {
+  .medals-grid { grid-template-columns: repeat(2, 1fr); }
+  .section-heading { flex-wrap: wrap; gap: 8px; }
+}

@@ -1,4 +1,4 @@
-import { ArrowRight, AudioLines, BookOpen, CheckCircle2, Clock3, Mic2, Play, Sparkles, Target } from "lucide-react";
+import { ArrowRight, AudioLines, BookOpen, CheckCircle2, Clock3, Lock, Medal, Mic2, Play, Sparkles, Target } from "lucide-react";
 import { activities, courses } from "../data/mockData.js";
 import {
   courseProgressPercent,
@@ -121,21 +121,32 @@ export default function Dashboard({ onNavigate, onPractice }) {
 
       <section className="section-block">
         <div className="section-heading">
-          <div><p className="eyebrow">CONQUISTAS</p><h2>{xp} XP · {medals.filter((medal) => medal.earned).length} de {medals.length} medalhas</h2></div>
+          <div><p className="eyebrow">CONQUISTAS</p><h2>Suas medalhas</h2></div>
+        </div>
+        <div className="xp-card card">
+          <div className="xp-head">
+            <span className="xp-level">Nível {Math.floor(xp / 200) + 1}</span>
+            <strong>{xp} XP</strong>
+          </div>
+          <div className="progress-track">
+            <div className="progress-fill" style={{ width: `${(xp % 200) / 2}%` }} />
+          </div>
+          <p>{200 - (xp % 200)} XP para o próximo nível · {medals.filter((medal) => medal.earned).length} de {medals.length} medalhas conquistadas</p>
         </div>
         <div className="medals-grid">
           {medals.map((medal) => (
-            <span key={medal.label} className={`medal ${medal.earned ? "is-earned" : ""}`}>
-              {medal.earned ? "🏅" : "🔒"} {medal.label}
-            </span>
+            <div key={medal.label} className={`medal-card card ${medal.earned ? "is-earned" : ""}`}>
+              <span className="medal-icon">{medal.earned ? <Medal size={22} /> : <Lock size={18} />}</span>
+              <span>{medal.label}</span>
+            </div>
           ))}
         </div>
       </section>
 
       <section className="coach-banner">
         <div className="coach-icon"><Sparkles size={22} /></div>
-        <div><strong>Seu treinador de comunicação está sendo preparado.</strong><p>Em breve, você poderá receber análises personalizadas com inteligência artificial.</p></div>
-        <span className="coming-soon">EM DESENVOLVIMENTO</span>
+        <div><strong>Feedback da sua fala, na hora.</strong><p>Grave um minuto e receba análise de ritmo, vícios de linguagem e pausas — direto no seu aparelho.</p></div>
+        <button type="button" className="button-primary compact" onClick={() => onPractice()}>Gravar agora</button>
       </section>
     </>
   );
